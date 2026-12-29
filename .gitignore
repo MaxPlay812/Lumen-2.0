@@ -1,0 +1,14 @@
+# OS / Editor
+.DS_Store
+__pycache__/
+*.pyc
+*.o
+*.su
+*.tmp
+*.log
+*.FCBak
+.history/
+
+# Build artifacts / temp exports
+simulator/build/
+/tmp/

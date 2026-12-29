@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEN 2.0 · 4HDI-32 · Монтаж</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1521;color:#e5efef;font:16px/1.45 system-ui;margin:auto;max-width:1450px;padding:2vw}main{display:grid;grid-template-columns:1fr minmax(290px,32%);gap:3vw}svg{width:100%;display:block}button,input{font:inherit;border:1px solid #396072;color:white;background:#122536;padding:7px 12px;border-radius:8px}button{cursor:pointer}button.active{background:#176262}h1{font-size:23px;margin:6px 0 18px}h2{font-size:16px;margin:24px 0 6px;color:#72e3d6}p{margin:5px 0}aside{padding:10px}#part{margin:16px 0;min-height:88px;padding:14px;border:1px solid #395162;border-radius:9px;color:#ffdf91}#labels text{fill:white;pointer-events:none;text-anchor:middle;dominant-baseline:central}#labels rect{stroke:#89bdd2;stroke-width:.016;fill:#092134;fill-opacity:.78;cursor:pointer}#labels rect:hover,#labels rect.sel{fill:#bb5e18;stroke:#ffdd7d;stroke-width:.05}#labels.off text,#labels.off rect:not(.sel){opacity:0}small{color:#92aebd}nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}label{padding:6px}input[type=search]{width:100%;margin-top:12px}@media(max-width:850px){main{display:block}}
+</style>
+<main><section><svg viewBox="-16.6 -16.6 33.2 33.2" xmlns="http://www.w3.org/2000/svg"><circle r="16.0" fill="#15293b"/><g id="B">{{B}}</g><g id="F" style="display:none">{{F}}</g><g id="labels"></g></svg></section>
+<aside><h1>LUMEN 2.0 · 4HDI-32</h1>
+<nav><button id="back">Оборот</button><button id="front">Лицо</button><label><input id="refs" type="checkbox" checked> Позиции</label></nav>
+<input type="search" id="find" placeholder="Найти U5, TP4, D171…" aria-label="Обозначение компонента">
+<div id="part" aria-live="polite">Выберите компонент на плате или введите его обозначение.</div>
+<small>Вид со стороны монтажа. Светлые штрихи — печать, бирюзовые поля — окна маски. Отключите «Позиции», чтобы увидеть только их.</small>
+<h2>Контакты снизу, слева направо</h2>
+<p>G · J6 GND &nbsp; / &nbsp; T · J5 TS</p><p>− · J4 CELL_N &nbsp; / &nbsp; + · J3 BAT</p><p>Минус ячейки изолирован от GND цепью защиты (U7 + Q1). Не замыкать их оснасткой.</p>
+<h2>Зарядка справа (+TVS D343)</h2><p>+ · J1 RIM_P &nbsp; / &nbsp; − · J2 GND</p>
+<h2>Контроль и SWD</h2><p>V · TP3 VIO &nbsp; G · TP2 GND &nbsp; L · TP1 VLED</p><p>C · TP5 SWCLK &nbsp; D · TP4 SWDIO</p><p>R · TP6 NRST &nbsp; S · TP7 VSYS</p>
+<h2>Новое в 2.0</h2><p>U9 TPS63802 (VLED 3,90 В), L1 1 мкГн, U10 MAX17048 (SoC I2C1), U11 DRV5032 (Холл), Y1 32,768 кГц (RTC), D343 TVS, C22/RT1 DNP.</p>
+</aside></main>
+<script>
+const parts={{parts}},el=id=>document.getElementById(id);
+function show(side,ref=''){
+ for(const [id,key] of [['back','B'],['front','F']]){
+  el(key).style.display=side===key?'':'none';
+  el(id).classList.toggle('active',side===key)
+ }
+ const group=el('labels');group.replaceChildren();
+ const node=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const p of parts.filter(p=>p.side===side)){
+  const x=+p.x_mm*(side==='B'?-1:1),y=+p.y_mm,w=+p.fab_w,h=+p.fab_h;
+  let r=node('rect'),t=node('text');
+  for(const [k,v] of Object.entries({x:x-w/2,y:y-h/2,width:w,height:h}))r.setAttribute(k,v);
+  r.onclick=()=>{el('find').value=p.ref;show(side,p.ref)};
+  t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('font-size',Math.min(h*.49,w/(.71*p.ref.length),.74));
+  t.textContent=p.ref;
+  group.append(r,t);
+  if(p.ref===ref){r.setAttribute('class','sel');el('part').textContent=[p.ref,p.value,p.footprint, 'X '+x+' мм · Y '+y+' мм'].join('   /   ')}
+ }
+}
+function reset(side){el('find').value='';el('part').textContent='Выберите компонент. Координаты отсчитываются от центра вида, вправо и вниз.';show(side)}
+el('back').onclick=()=>reset('B');el('front').onclick=()=>reset('F');
+el('refs').onchange=()=>el('labels').classList.toggle('off',!el('refs').checked);
+el('find').oninput=e=>{let ref=e.target.value.trim().toUpperCase(),p=parts.find(p=>p.ref===ref);if(p)show(p.side,p.ref);else{el('part').textContent=ref?'Позиция не найдена':'Выберите компонент.';el('labels').querySelector('.sel')?.removeAttribute('class')}};
+show('B')
+</script></html>

@@ -1,0 +1,22 @@
+#VRML V2.0 utf8
+Shape {
+ appearance Appearance { material Material { diffuseColor 0.52 0.37 0.25 specularColor 0.15 0.15 0.15 shininess 0.2 } }
+ geometry IndexedFaceSet {
+ coord Coordinate { point [ -0.157480 -0.204724 0.011811, 0.157480 -0.204724 0.011811, 0.157480 0.204724 0.011811, -0.157480 0.204724 0.011811, -0.157480 -0.204724 0.295276, 0.157480 -0.204724 0.295276, 0.157480 0.204724 0.295276, -0.157480 0.204724 0.295276 ] }
+ coordIndex [ 3 2 1 0 -1, 4 5 6 7 -1, 0 1 5 4 -1, 1 2 6 5 -1, 2 3 7 6 -1, 3 0 4 7 -1 ]
+ }
+}
+Shape {
+ appearance Appearance { material Material { diffuseColor 0.80 0.80 0.79 specularColor 0.7 0.7 0.7 shininess 0.8 } }
+ geometry IndexedFaceSet {
+ coord Coordinate { point [ -0.157480 -0.314961 0.007874, 0.157480 -0.314961 0.007874, 0.157480 -0.204724 0.007874, -0.157480 -0.204724 0.007874, -0.157480 -0.314961 0.299213, 0.157480 -0.314961 0.299213, 0.157480 -0.204724 0.299213, -0.157480 -0.204724 0.299213 ] }
+ coordIndex [ 3 2 1 0 -1, 4 5 6 7 -1, 0 1 5 4 -1, 1 2 6 5 -1, 2 3 7 6 -1, 3 0 4 7 -1 ]
+ }
+}
+Shape {
+ appearance Appearance { material Material { diffuseColor 0.80 0.80 0.79 specularColor 0.7 0.7 0.7 shininess 0.8 } }
+ geometry IndexedFaceSet {
+ coord Coordinate { point [ -0.157480 0.204724 0.007874, 0.157480 0.204724 0.007874, 0.157480 0.314961 0.007874, -0.157480 0.314961 0.007874, -0.157480 0.204724 0.299213, 0.157480 0.204724 0.299213, 0.157480 0.314961 0.299213, -0.157480 0.314961 0.299213 ] }
+ coordIndex [ 3 2 1 0 -1, 4 5 6 7 -1, 0 1 5 4 -1, 1 2 6 5 -1, 2 3 7 6 -1, 3 0 4 7 -1 ]
+ }
+}
